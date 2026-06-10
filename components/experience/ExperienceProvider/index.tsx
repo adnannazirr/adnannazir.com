@@ -12,6 +12,12 @@ import {
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { registerEases } from '@/lib/motion/eases'
+
+/* Register before any component useEffect can fire — PinnedAct children
+   call ScrollTrigger.create() and their effects run before this provider's. */
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger)
+}
 import { createLenis, destroyLenis } from '@/lib/runtime/lenis'
 import { detectCapabilities, type Capabilities } from '@/lib/runtime/capabilities'
 import { subscribe, publish, getValue, type TraceFrame } from '@/lib/runtime/scalar'
@@ -68,7 +74,6 @@ export function ExperienceProvider({ children }: ExperienceProviderProps) {
       return
     }
 
-    gsap.registerPlugin(ScrollTrigger)
     registerEases()
     createLenis()
 

@@ -18,18 +18,16 @@ export function RouteTransition({ children }: RouteTransitionProps) {
     if (!wrapper) return
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        wrapper,
-        { opacity: 0 },
-        { opacity: 1, duration: DUR_S.route, ease: 'power2.out' }
-      )
+      /* Set opacity imperatively so server HTML is never invisible */
+      gsap.set(wrapper, { opacity: 0 })
+      gsap.to(wrapper, { opacity: 1, duration: DUR_S.route, ease: 'power2.out' })
     }, wrapper)
 
     return () => ctx.revert()
   }, [])
 
   return (
-    <div ref={wrapperRef} style={{ opacity: 0 }}>
+    <div ref={wrapperRef}>
       {children}
     </div>
   )
