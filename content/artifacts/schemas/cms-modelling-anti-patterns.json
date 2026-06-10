@@ -1,0 +1,63 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. CMS anti-pattern catalogue: 8 common modelling mistakes and corrections.",
+  "collection": "CmsAntiPatterns",
+  "antiPatterns": [
+    {
+      "id": "schema-for-design",
+      "title": "Designing the schema for the current design, not the content",
+      "symptom": "CMS fields named after layout positions: 'leftColumnText', 'heroSubheadingSmall'",
+      "problem": "Design changes invalidate field names and structure. The schema should outlast the design.",
+      "correction": "Name fields for the content they hold, not where it appears: 'summary', 'tagline', 'supportingDetail'"
+    },
+    {
+      "id": "duplicated-data",
+      "title": "Duplicating data instead of using reference fields",
+      "symptom": "Author name stored as Text in both BlogPosts and TeamMembers collections",
+      "problem": "Author name changes require updates in two places. Data drifts. Queries can't join.",
+      "correction": "Use a Wix CMS Reference field from BlogPosts.author → TeamMembers"
+    },
+    {
+      "id": "too-many-collections",
+      "title": "Creating a new collection for every content type",
+      "symptom": "Separate collections for Testimonials, Reviews, Quotes, Feedback — all with the same fields",
+      "problem": "Each collection is a query boundary. Cross-collection queries require multiple round trips.",
+      "correction": "Consolidate into one collection with a 'type' field. Add a field, not a collection."
+    },
+    {
+      "id": "developer-field-names",
+      "title": "Naming fields for developers, not editors",
+      "symptom": "Field names: 'h2SubheadingOverrideText', 'metaDescriptionFallback', 'ctaBtnLabel'",
+      "problem": "Client opens the CMS dashboard after handoff and can't tell what to edit.",
+      "correction": "Name for the editor: 'Section title', 'Page description', 'Button text'"
+    },
+    {
+      "id": "no-edge-cases",
+      "title": "Designing for the average case only",
+      "symptom": "Blog collection with only title, body, coverImage — no provision for video, authors, or related posts",
+      "problem": "Edge cases appear in month 2. Adding fields later requires re-testing the template and page logic.",
+      "correction": "Design for the edge case. Optional fields cost nothing. Missing fields cost a rebuild."
+    },
+    {
+      "id": "query-mismatch",
+      "title": "Designing the schema without considering the query pattern",
+      "symptom": "Price stored as formatted Text: '£49.99' — can't be filtered numerically",
+      "problem": "Query operations (price less than, greater than) fail on Text fields.",
+      "correction": "Store price as Number. Format for display in the page template."
+    },
+    {
+      "id": "velo-for-filtering",
+      "title": "Using Velo to filter data that the CMS query can filter natively",
+      "symptom": "Velo page script fetches all 800 products then filters in JavaScript by category",
+      "problem": "Loads 800 items over the network when 12 were needed. Slow and wasteful.",
+      "correction": "Query the collection with .eq('category', categoryId). CMS filtering is server-side and fast."
+    },
+    {
+      "id": "missing-status-field",
+      "title": "Not including a status or published field",
+      "symptom": "Content disappears from the site when it needs to be taken offline temporarily",
+      "problem": "The only option is deletion — which destroys the record.",
+      "correction": "Add a 'status' field (draft/published/archived). Filter to published in all page queries."
+    }
+  ]
+}

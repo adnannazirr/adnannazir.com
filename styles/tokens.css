@@ -1,0 +1,131 @@
+/* ==========================================================================
+   THE TRACE — Design Token System
+   Single source of truth for all design values.
+   §4 of the production plan — three tiers: primitive, semantic, motion/board.
+   No raw values in components — ever.
+   V1: values derived from brand system intent; replace with final brand values.
+   ========================================================================== */
+
+:root {
+
+  /* -------------------------------------------------------------------------
+     §4.1 PRIMITIVE TOKENS
+     ------------------------------------------------------------------------- */
+
+  /* Color — Field (near-black surface scale) */
+  --field-900: #080808;
+  --field-800: #0f0f0f;
+  --field-700: #181818;
+
+  /* Color — Neutral (text / line-work scale) */
+  --neutral-100: #f2f2f2;
+  --neutral-200: #d9d9d9;
+  --neutral-300: #b0b0b0;
+  --neutral-400: #808080;
+  --neutral-500: #525252;
+  --neutral-600: #363636;
+
+  /* Color — Signal (the active trace colour) */
+  --signal:      #c8ff57;
+  --signal-dim:  rgba(200, 255, 87, 0.55);
+  --signal-glow: rgba(200, 255, 87, 0.85);
+
+  /* Color — Dead grey (Editor X / deprecated state; ≥3:1 on field-900) */
+  --dead-grey: #4a4a52;
+
+  /* Type — Families (self-hosted subsets loaded via next/font in root layout) */
+  --font-display: var(--font-display-loaded, 'DM Sans', sans-serif);
+  --font-body:    var(--font-body-loaded, 'DM Sans', sans-serif);
+  --font-mono:    var(--font-mono-loaded, 'JetBrains Mono', monospace);
+
+  /* Type — Scale (fluid, clamp-based) */
+  --text-h1:    clamp(2.5rem, 5.5vw, 5rem);
+  --text-h2:    clamp(1.75rem, 3vw, 2.75rem);
+  --text-era:   clamp(5rem, 10vw, 10rem);
+  --text-body:  clamp(1rem, 1.1vw, 1.125rem);
+  --text-label: 0.6875rem;
+  --text-caption: 0.625rem;
+
+  /* Space — 4px base scale */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Layout */
+  --margin-page:  clamp(20px, 6.67vw, 96px);
+  --measure-body: 720px;
+
+  /* -------------------------------------------------------------------------
+     §4.2 SEMANTIC TOKENS
+     ------------------------------------------------------------------------- */
+
+  --color-surface-layer: var(--field-900);
+  --color-source-line:   var(--neutral-600);
+  --color-trace:         var(--signal);
+  --color-text-primary:  var(--neutral-100);
+  --color-text-secondary:var(--neutral-300);
+  --color-cta:           var(--signal);
+
+  /* Z-index — Five-layer model (§0.2 of spec) */
+  --z-field:   0;
+  --z-board:   2;
+  --z-peel:    3;
+  --z-surface: 4;
+  --z-chrome:  10;
+
+  /* -------------------------------------------------------------------------
+     §4.3 MOTION TOKENS
+     Named once; tunable in one place during week-6 polish pass.
+     ------------------------------------------------------------------------- */
+
+  /* Eases (GSAP CustomEase strings — mirrored from lib/motion/eases.ts) */
+  --ease-routed:    cubic-bezier(0.22, 0.1, 0.2, 1);
+  --ease-seat:      cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-illuminate:cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Durations */
+  --dur-pulse:       450ms;
+  --dur-boot-draw:   1600ms;
+  --dur-boot-abbrev: 400ms;
+  --dur-seat:        320ms;
+  --dur-micro-peel:  500ms;
+  --dur-route:       400ms;
+  --dur-toggle:      400ms;
+  --idle-heartbeat:  7s;
+
+  /* Pulse rate clamps (unitless multipliers) */
+  --pulse-rate-min:      0.5;
+  --pulse-rate-max:      2.5;
+  --pulse-rate-calm-min: 0.8;
+  --pulse-rate-calm-max: 1.4;
+
+  /* -------------------------------------------------------------------------
+     §4.4 BOARD TOKENS
+     SVG component library consumes only these.
+     ------------------------------------------------------------------------- */
+
+  --board-stroke:      1px;
+  --board-stroke-dead: 0.75px;
+  --trace-stroke:      2px;
+  --via-radius:        3px;
+
+  /* Board component state — opacity values */
+  --board-opacity-rest:      1;
+  --board-opacity-active:    1;
+  --board-opacity-dead:      0.22;
+  --board-opacity-receded:   0.3;
+
+  /* Board component state — fill tokens */
+  --board-fill-rest:    var(--neutral-600);
+  --board-fill-active:  var(--signal);
+  --board-fill-dead:    var(--dead-grey);
+  --board-fill-receded: var(--neutral-600);
+
+}

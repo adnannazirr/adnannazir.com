@@ -1,0 +1,26 @@
+// V1 PLACEHOLDER — lib/backend/inventorySync.js (Velo HTTP function)
+// Annotation: Inventory webhook receiver — external system POSTs stock changes,
+//             Velo updates Wix Stores product availability accordingly.
+// Endpoint: POST /_functions/inventoryUpdate (Wix HTTP Functions)
+
+import { ok, badRequest, forbidden } from 'wix-http-functions';
+import wixStoresBackend from 'wix-stores-backend';
+
+export async function post_inventoryUpdate(request) {
+  const body = await request.body.json();
+  const { sku, quantityOnHand, secret } = body;
+
+  if (secret !== process.env.INVENTORY_WEBHOOK_SECRET) {
+    return forbidden({ body: JSON.stringify({ error: 'Invalid secret' }) });
+  }
+
+  if (!sku || quantityOnHand === undefined) {
+    return badRequest({ body: JSON.stringify({ error: 'Missing sku or quantity' }) });
+  }
+
+  await wixStoresBackend.updateInventoryVariantFieldsByLocation([{
+    externalId: sku, quantity: quantityOnHand, trackQuantity: true
+  }]);
+
+  return ok({ body: JSON.stringify({ updated: sku, quantity: quantityOnHand }) });
+}

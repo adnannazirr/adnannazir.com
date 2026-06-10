@@ -1,0 +1,3 @@
+# Editor X Migration Map Schema — Alt Text
+
+A migration tracking schema with five fields: editorXFeature (Text, required — the Editor X pattern being replaced), studioEquivalent (Text, required — the Wix Studio equivalent), migrationComplexity (Text, required — values: direct for 1:1 port, rework for logic changes needed, rebuild for no equivalent), affectedProjects (Number, required — count of client projects affected), and migrationNotes (TextArea, optional). Summary data: 12 total projects migrated, 7 direct migrations, 4 requiring rework, 1 full rebuild. Zero launch delays caused by the migration process.

@@ -1,0 +1,53 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. Professional community platform — tiered membership schema.",
+  "collection": "MemberTiers",
+  "description": "Free associate vs paid full member — access mapping and CMS field strategy.",
+  "tierDefinitions": [
+    {
+      "tier": "associate",
+      "label": "Associate Member",
+      "price": 0,
+      "wixPlan": "Associate (Free)",
+      "accessLevel": 1,
+      "contentAccess": ["public-resources", "member-directory-view", "associate-library"],
+      "restrictions": ["premium-library", "exclusive-events", "direct-contact-list"]
+    },
+    {
+      "tier": "full-member",
+      "label": "Full Member",
+      "price": 120,
+      "billingCycle": "annual",
+      "wixPlan": "Full Membership",
+      "accessLevel": 2,
+      "contentAccess": ["public-resources", "member-directory-view", "associate-library", "premium-library", "exclusive-events", "direct-contact-list"],
+      "restrictions": []
+    }
+  ],
+  "collections": [
+    {
+      "name": "Resources",
+      "fields": [
+        { "name": "title",       "type": "Text",      "required": true },
+        { "name": "description", "type": "TextArea",  "required": true },
+        { "name": "file",        "type": "Document",  "required": true },
+        { "name": "accessLevel", "type": "Text",      "required": true, "allowedValues": ["associate", "full-member"], "note": "Checked server-side before query result is returned" },
+        { "name": "category",    "type": "Reference", "ref": "Categories", "required": true },
+        { "name": "publishedAt", "type": "Date",      "required": true }
+      ]
+    },
+    {
+      "name": "MemberProfiles",
+      "fields": [
+        { "name": "memberId",     "type": "Text",     "required": true, "note": "Wix Members ID — sync via triggered function on signup" },
+        { "name": "displayName",  "type": "Text",     "required": true },
+        { "name": "certLevel",    "type": "Text",     "required": true },
+        { "name": "bio",          "type": "TextArea", "required": false },
+        { "name": "directoryOptIn","type": "Boolean", "required": true, "note": "false = excluded from directory query" }
+      ]
+    }
+  ],
+  "relations": [
+    { "from": "Resources.category", "to": "Categories", "type": "ManyToOne" }
+  ]
+}

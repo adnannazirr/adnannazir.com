@@ -1,0 +1,54 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. Member onboarding trigger sequence — signup to 72h conditional.",
+  "collection": "OnboardingTriggers",
+  "description": "Email automation trigger map for new member onboarding. Configured in Wix's email automation UI — no Velo required for sending, only for initial member record creation.",
+  "triggers": [
+    {
+      "id": "trigger-1",
+      "event": "memberSignup",
+      "delay": "immediate",
+      "emailTemplate": "welcome",
+      "subject": "Welcome to [Organisation Name]",
+      "condition": null,
+      "veloRequired": true,
+      "veloAction": "Create MemberProfiles CMS record from Wix Members data"
+    },
+    {
+      "id": "trigger-2",
+      "event": "memberSignup",
+      "delay": "24h",
+      "emailTemplate": "getting-started",
+      "subject": "Here's what's available to you as an Associate member",
+      "condition": null,
+      "veloRequired": false
+    },
+    {
+      "id": "trigger-3",
+      "event": "memberSignup",
+      "delay": "72h",
+      "emailTemplate": "upgrade-prompt",
+      "subject": "What Full Membership unlocks",
+      "condition": {
+        "field": "memberPlan",
+        "operator": "equals",
+        "value": "associate",
+        "note": "Only sent if the member has NOT upgraded to Full Membership within 72h"
+      },
+      "veloRequired": false
+    },
+    {
+      "id": "trigger-4",
+      "event": "planUpgrade",
+      "delay": "immediate",
+      "emailTemplate": "full-member-welcome",
+      "subject": "You're now a Full Member",
+      "condition": {
+        "field": "newPlan",
+        "operator": "equals",
+        "value": "full-member"
+      },
+      "veloRequired": false
+    }
+  ]
+}

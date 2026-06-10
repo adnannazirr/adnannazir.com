@@ -1,0 +1,22 @@
+// V1 PLACEHOLDER — lib/backend/generateDownloadUrl.web.js (Velo backend module)
+// Annotation: Server-side download URL generation with member scope and 72h expiry.
+// Triggered by client call to generateTuneDownloadUrl({ orderId }) after order confirmation.
+
+import wixData from 'wix-data';
+import wixMedia from 'wix-media-backend';
+import { currentMember } from 'wix-members-backend';
+
+export async function generateTuneDownloadUrl(orderId) {
+  const member = await currentMember.getMember();
+  const order = await wixData.get('Orders', orderId);
+
+  if (order.memberId !== member._id) {
+    return { error: 'Unauthorised' };
+  }
+
+  const tune = await wixData.get('Tunes', order.tuneId);
+  const expiryMs = 72 * 60 * 60 * 1000;
+  const url = await wixMedia.getFileUrl(tune.fileId, { expiresIn: expiryMs });
+
+  return { url, expiresAt: new Date(Date.now() + expiryMs).toISOString() };
+}

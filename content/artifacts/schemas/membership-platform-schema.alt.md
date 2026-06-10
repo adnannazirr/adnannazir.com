@@ -1,0 +1,3 @@
+# MemberContent CMS Schema — Alt Text
+
+A Wix CMS collection called MemberContent with six fields: title (Text, required), body (RichText, required), accessLevel (Text, required — allowed values: public, member, premium; enforced server-side by a Velo backend function), category (Reference to ContentCategories, required), publishedAt (Date, required), and author (Reference to MemberProfiles, optional). Two relations: category is ManyToOne to ContentCategories; author is ManyToOne to MemberProfiles. Access control: the accessLevel field is checked in a Velo backend function before query results are returned to the frontend. The client receives only items their membership tier authorises them to see.

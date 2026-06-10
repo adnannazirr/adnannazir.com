@@ -1,0 +1,45 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. ECU Order schema: vehicle spec → tune match → delivery URL → revision chain.",
+  "collections": [
+    {
+      "name": "Vehicles",
+      "description": "Vehicle database — normalised make/model/engine data",
+      "fields": [
+        { "name": "make",       "type": "Reference", "ref": "Makes",  "required": true },
+        { "name": "model",      "type": "Reference", "ref": "Models", "required": true },
+        { "name": "yearRange",  "type": "Text",      "required": true,  "example": "2018–2022" },
+        { "name": "engineCode", "type": "Text",      "required": true,  "note": "Normalised engine code — no variants, one canonical form" },
+        { "name": "tuneId",     "type": "Reference", "ref": "Tunes", "required": true }
+      ]
+    },
+    {
+      "name": "Orders",
+      "description": "Customer orders — created by Velo on form submit after server-side match validation",
+      "fields": [
+        { "name": "memberId",    "type": "Text",      "required": true,  "note": "Wix Members member ID" },
+        { "name": "vehicleRef",  "type": "Reference", "ref": "Vehicles", "required": true },
+        { "name": "tuneRef",     "type": "Reference", "ref": "Tunes",    "required": true },
+        { "name": "status",      "type": "Text",      "required": true,  "allowedValues": ["pending", "confirmed", "delivered", "revision-open"] },
+        { "name": "createdAt",   "type": "Date",      "required": true },
+        { "name": "deliveredAt", "type": "Date",      "required": false }
+      ]
+    },
+    {
+      "name": "Revisions",
+      "description": "Customer revision requests linked to Orders",
+      "fields": [
+        { "name": "orderRef",    "type": "Reference", "ref": "Orders", "required": true },
+        { "name": "description", "type": "TextArea",  "required": true },
+        { "name": "status",      "type": "Text",      "required": true, "allowedValues": ["pending", "in-progress", "resolved"] },
+        { "name": "createdAt",   "type": "Date",      "required": true },
+        { "name": "resolvedAt",  "type": "Date",      "required": false }
+      ]
+    }
+  ],
+  "relations": [
+    { "from": "Orders.vehicleRef", "to": "Vehicles", "type": "ManyToOne" },
+    { "from": "Orders.tuneRef",    "to": "Tunes",    "type": "ManyToOne" },
+    { "from": "Revisions.orderRef","to": "Orders",   "type": "ManyToOne" }
+  ]
+}

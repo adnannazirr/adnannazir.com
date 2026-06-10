@@ -1,0 +1,20 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. Studio vs WordPress vs Webflow vs Squarespace across 12 criteria.",
+  "collection": "PlatformComparisonMatrix",
+  "criteria": [
+    { "id": "client-editing",     "label": "Client editing experience",     "wixStudio": 5, "wordpress": 3, "webflow": 3, "squarespace": 5, "notes": "Wix and Squarespace lead for non-technical editors" },
+    { "id": "dev-freedom",        "label": "Developer freedom",             "wixStudio": 4, "wordpress": 5, "webflow": 4, "squarespace": 2, "notes": "WordPress wins on codebase ownership; Velo is sandboxed" },
+    { "id": "native-business",    "label": "Native business features",      "wixStudio": 5, "wordpress": 2, "webflow": 3, "squarespace": 4, "notes": "Wix includes bookings, stores, members, events natively" },
+    { "id": "design-control",     "label": "Design control",                "wixStudio": 4, "wordpress": 4, "webflow": 5, "squarespace": 3, "notes": "Webflow leads on CSS-level design precision" },
+    { "id": "cms-power",          "label": "CMS capability",                "wixStudio": 4, "wordpress": 5, "webflow": 4, "squarespace": 2, "notes": "WordPress wins on complex taxonomies and query flexibility" },
+    { "id": "maintenance",        "label": "Ongoing maintenance burden",    "wixStudio": 5, "wordpress": 2, "webflow": 4, "squarespace": 5, "notes": "WordPress plugin maintenance is a real ops cost" },
+    { "id": "performance",        "label": "Out-of-box performance",        "wixStudio": 3, "wordpress": 2, "webflow": 4, "squarespace": 3, "notes": "All require optimisation; Webflow's CDN delivery leads" },
+    { "id": "seo",                "label": "SEO infrastructure",            "wixStudio": 4, "wordpress": 5, "webflow": 4, "squarespace": 3, "notes": "WordPress ecosystem (Yoast etc.) still leads for complex SEO" },
+    { "id": "third-party",        "label": "Third-party integrations",      "wixStudio": 3, "wordpress": 5, "webflow": 3, "squarespace": 3, "notes": "WordPress plugin ecosystem is unmatched" },
+    { "id": "platform-risk",      "label": "Platform continuity risk",      "wixStudio": 3, "wordpress": 5, "webflow": 3, "squarespace": 3, "notes": "Self-hosted WordPress has lowest lock-in; all SaaS have migration risk" },
+    { "id": "team-scalability",   "label": "Multi-developer scalability",   "wixStudio": 2, "wordpress": 5, "webflow": 4, "squarespace": 1, "notes": "Velo in-browser IDE limits team development workflows" },
+    { "id": "cost-complexity",    "label": "Total cost of ownership",       "wixStudio": 4, "wordpress": 3, "webflow": 4, "squarespace": 5, "notes": "WordPress TCO includes hosting, plugin licences, maintenance hours" }
+  ],
+  "scoringNote": "1–5 scale. Higher = better for that criterion. Scores represent typical project profiles; edge cases vary significantly."
+}

@@ -1,0 +1,19 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. First membership platform — Wix Members × CMS × Velo role-checking.",
+  "collection": "MemberContent",
+  "description": "Content gating schema: access level field determines query-time filtering. One collection, two tiers, server-side enforcement.",
+  "fields": [
+    { "name": "title",       "type": "Text",      "required": true },
+    { "name": "body",        "type": "RichText",  "required": true },
+    { "name": "accessLevel", "type": "Text",      "required": true, "allowedValues": ["public", "member", "premium"], "note": "Velo backend filters query to accessLevel <= currentMemberRole" },
+    { "name": "category",    "type": "Reference", "required": true, "ref": "ContentCategories" },
+    { "name": "publishedAt", "type": "Date",      "required": true },
+    { "name": "author",      "type": "Reference", "required": false,"ref": "MemberProfiles" }
+  ],
+  "relations": [
+    { "from": "MemberContent.category", "to": "ContentCategories", "type": "ManyToOne" },
+    { "from": "MemberContent.author",   "to": "MemberProfiles",    "type": "ManyToOne" }
+  ],
+  "accessControlNote": "The accessLevel field is checked server-side in a Velo backend function before the query result is returned. Frontend receives only items the current member is authorised to see."
+}

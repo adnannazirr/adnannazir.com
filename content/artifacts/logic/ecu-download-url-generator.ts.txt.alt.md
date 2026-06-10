@@ -1,0 +1,3 @@
+# ECU Download URL Generator — Alt Text
+
+A Velo backend module (server-side JavaScript) with one exported function: generateTuneDownloadUrl, which accepts an orderId parameter. The function: gets the current logged-in member from wix-members-backend; fetches the order record from the Orders CMS collection; checks that the order's memberId matches the current member's ID and returns an Unauthorised error if not; fetches the tune record from the Tunes CMS collection using the order's tuneId; generates a time-limited download URL using wix-media-backend's getFileUrl function with a 72-hour expiry; returns the URL and an expiresAt timestamp. The function runs server-side only — the file URL is never exposed to client-side code before the member's identity is verified.

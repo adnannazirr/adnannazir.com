@@ -1,0 +1,3 @@
+# Studio Project Framework Schema — Alt Text
+
+A methodology schema with six fields tracking project phases: phase (Text, required — values: intake, architecture, build, qa, handoff), deliverable (Text, required), ownerRole (Text — developer, client, or both), blockedByContent (Boolean — true means the phase cannot start until client content is delivered), veloScope (Boolean — true means Velo code is required), and documentationRequired (Boolean). Five framework principles: content audit before design decisions; CMS schema designed before the canvas is opened; Velo scope agreed in writing before build starts; real content in the CMS before the first design review; documentation delivered before handoff.

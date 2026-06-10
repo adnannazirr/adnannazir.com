@@ -1,0 +1,15 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder artifact. Replace with real project schema when clearance is confirmed.",
+  "collection": "ServicePages",
+  "description": "Early Wix CMS structure: minimal fields, maximum client editability. Five editable fields, no hidden complexity.",
+  "fields": [
+    { "name": "title",        "type": "Text",     "required": true,  "note": "Service name — shown in nav and heading" },
+    { "name": "summary",      "type": "TextArea",  "required": true,  "note": "2–3 sentence description for the intro block" },
+    { "name": "coverImage",   "type": "Image",     "required": false, "note": "Optional hero image; falls back to solid colour" },
+    { "name": "slug",         "type": "Text",      "required": true,  "note": "URL path — auto-generated from title" },
+    { "name": "publishedAt",  "type": "Date",      "required": true,  "note": "Controls sort order in listing" }
+  ],
+  "relations": [],
+  "editingBehaviourNotes": "Every field here is a field the client will use. Nothing is hidden or developer-only. The client was able to add a service page independently within the first week after handoff."
+}

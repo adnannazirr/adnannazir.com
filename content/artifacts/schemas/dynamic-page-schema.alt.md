@@ -1,0 +1,3 @@
+# Products Dynamic Page Schema — Alt Text
+
+A Wix CMS collection called Products with nine fields: title (Text, required), slug (Text, required — drives the dynamic page URL at /product/{slug}), description (RichText, required), category (Reference to Categories collection, required), price (Number, required), sku (Text, required), images (Gallery, optional), inStock (Boolean, required), publishedAt (Date, required). One relation: Products.category is a ManyToOne reference to a Categories collection. The routing pattern uses Wix's dynamic page router to read the slug field, enabling one page template to serve all product pages. The query pattern on page load is getItem() filtered by slug.

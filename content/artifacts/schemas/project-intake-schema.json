@@ -1,0 +1,38 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. Project intake schema: content audit → CMS design → Velo scope → design inputs.",
+  "collection": "ProjectIntake",
+  "description": "Structured intake process for complex Wix Studio projects. Ensures content, CMS architecture, and Velo scope are agreed before any design work begins.",
+  "sections": [
+    {
+      "id": "content-audit",
+      "label": "Content Audit",
+      "fields": [
+        { "name": "existingContentInventory", "type": "TextArea", "note": "What content exists today, in what format, with what completeness" },
+        { "name": "missingContent",           "type": "TextArea", "note": "Content that needs to be created before design can begin" },
+        { "name": "contentOwner",             "type": "Text",     "note": "Who is responsible for delivering missing content" },
+        { "name": "contentDeadline",          "type": "Date",     "note": "When content must be delivered to avoid blocking design" }
+      ]
+    },
+    {
+      "id": "cms-design",
+      "label": "CMS Architecture",
+      "fields": [
+        { "name": "collections",     "type": "TextArea", "note": "List of CMS collections with field definitions — completed before canvas is opened" },
+        { "name": "relations",       "type": "TextArea", "note": "Reference relationships between collections" },
+        { "name": "queryPatterns",   "type": "TextArea", "note": "Key query patterns that drive page templates" },
+        { "name": "editingBehaviours","type": "TextArea","note": "How the client will interact with the CMS after handoff" }
+      ]
+    },
+    {
+      "id": "velo-scope",
+      "label": "Velo Scope",
+      "fields": [
+        { "name": "veloRequired",    "type": "Boolean",  "note": "Does this project require Velo code?" },
+        { "name": "backendFunctions","type": "TextArea", "note": "Server-side Velo functions required — named, with trigger and purpose" },
+        { "name": "integrations",    "type": "TextArea", "note": "Third-party APIs to be called from Velo backend" },
+        { "name": "maintenanceOwner","type": "Text",     "note": "Who maintains Velo code after handoff — developer or client?" }
+      ]
+    }
+  ]
+}

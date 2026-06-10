@@ -1,0 +1,82 @@
+[
+  {
+    "id": "chose-wix",
+    "order": 1,
+    "title": "Choosing Wix when WordPress was the default",
+    "year": 2015,
+    "decision": "The first client project could have gone to WordPress. The budget was small, the timeline was tight, and the client needed to manage the site themselves after handoff. I chose Wix because the CMS editing experience was genuinely better for non-technical owners. Every developer I knew thought it was the wrong call.",
+    "outcome": "The client could manage their own content from day one, with zero training overhead. That outcome — the client's independence — became the product I was actually selling."
+  },
+  {
+    "id": "wix-exclusively",
+    "order": 2,
+    "title": "Specialising in one platform when everyone said to diversify",
+    "year": 2016,
+    "decision": "By the end of 2016 I had a choice: stay generalist or go deep on one thing. The conventional advice was diversify. I specialised in Wix entirely. The reasoning was simple: a platform this misunderstood, with this many businesses on it, had room for someone who knew it properly.",
+    "outcome": "The depth compounded. Every year of exclusivity produced understanding that couldn't have come from splitting time across platforms."
+  },
+  {
+    "id": "fiverr-productise",
+    "order": 3,
+    "title": "Productising the work on Fiverr",
+    "year": 2016,
+    "decision": "Fiverr was not, at the time, associated with serious web work. Most sellers were doing template installations. I listed a Wix service that treated the project like a professional engagement — discovery, CMS design, proper handoff. The price was higher than competitors.",
+    "outcome": "It worked. Clients who found the listing were self-selected for understanding the value difference. Volume built over two years into a Top Rated Seller position."
+  },
+  {
+    "id": "learned-wix-code",
+    "order": 4,
+    "title": "Learning Wix Code when most Wix designers ignored it",
+    "year": 2017,
+    "decision": "When Wix introduced its JavaScript layer, the Wix design community mostly ignored it. The UI was rough, the documentation was thin, and the capability wasn't obvious from the surface. I spent two weeks learning it before using it on a client project.",
+    "outcome": "Wix Code became the single biggest technical differentiator in my work. Within a year I was building database-driven sites that no visual Wix designer could replicate."
+  },
+  {
+    "id": "backend-velo",
+    "order": 5,
+    "title": "Moving into Velo backend modules and HTTP functions",
+    "year": 2019,
+    "decision": "The frontend Velo work was established. The next step was backend: server-side functions, HTTP API calls, third-party integrations running server-side. This required treating Wix projects like software projects rather than design projects.",
+    "outcome": "Backend Velo opened a category of project that hadn't existed for me: platform integrations, automated workflows, custom checkout logic, CRM sync."
+  },
+  {
+    "id": "editor-x-early",
+    "order": 6,
+    "title": "Going all-in on Editor X before it had a track record",
+    "year": 2021,
+    "decision": "Editor X launched as Wix's answer to professional design. The product had rough edges and an uncertain roadmap. I rebuilt my studio workflow around it anyway, before most professionals had heard of it.",
+    "outcome": "The early investment paid off in capability but came with a cost. Editor X was eventually sunset in favour of Wix Studio. Navigating that transition taught me more about platform resilience than any stable platform year had."
+  },
+  {
+    "id": "editor-x-sunset-pivot",
+    "order": 7,
+    "title": "Adapting when Editor X was discontinued",
+    "year": 2022,
+    "decision": "When Wix announced the Editor X sunset I had over a dozen active projects built on the platform. The options were: resist the migration, move clients immediately, or build a deliberate transition plan. I chose the plan.",
+    "outcome": "Every affected client was migrated without a perceptible disruption to their live site. Several clients cited the process as the reason they stayed."
+  },
+  {
+    "id": "wix-studio-rebuild",
+    "order": 8,
+    "title": "Rebuilding everything for Wix Studio",
+    "year": 2023,
+    "decision": "Wix Studio wasn't just a renamed Editor X — it was a new architecture that required rebuilding templates, project frameworks, and CMS patterns from scratch. I made a clean break: new projects go on Studio, old patterns get rebuilt properly.",
+    "outcome": "The clean break was the right call. Studio's combination of design control and business tooling produced the best results I'd seen on the platform."
+  },
+  {
+    "id": "legend-partner-focus",
+    "order": 9,
+    "title": "Pursuing Legend Partner status deliberately",
+    "year": 2023,
+    "decision": "The Wix Partner program has tiers. Legend is the top. Getting there required a combination of project volume, client reviews, and platform contribution that I wasn't going to reach passively. I treated it as an explicit goal.",
+    "outcome": "Achieved Legend Partner in 2024. The credential opened access to Wix's partner network, early access to features, and direct communication with the platform team."
+  },
+  {
+    "id": "the-trace-decision",
+    "order": 10,
+    "title": "Documenting the method instead of just doing the work",
+    "year": 2025,
+    "decision": "After a decade of client projects, I had accumulated a body of thinking about Wix development that lived entirely in my head. The choice was whether to keep doing work at that level of depth privately or to make the method visible. The Trace is the decision to make it visible.",
+    "outcome": "Work in progress."
+  }
+]

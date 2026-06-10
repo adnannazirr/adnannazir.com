@@ -1,0 +1,39 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. ECU Tuning Portal — pre-build system state audit.",
+  "collection": "PreBuildSystemState",
+  "description": "The system state before the ECU portal was built: contact form → manual email → Google Drive link. No CMS, no member area, no automation.",
+  "fields": [
+    { "name": "component",      "type": "Text", "required": true, "note": "System component name" },
+    { "name": "implementation", "type": "Text", "required": true, "note": "How it was implemented before the build" },
+    { "name": "limitation",     "type": "Text", "required": true, "note": "Why this broke at scale" },
+    { "name": "replacedBy",     "type": "Text", "required": true, "note": "What replaced it in the new system" }
+  ],
+  "relations": [],
+  "preSystemState": [
+    {
+      "component": "Order intake",
+      "implementation": "Wix contact form with free-text vehicle description field",
+      "limitation": "No validation, no structure — staff had to interpret freeform submissions",
+      "replacedBy": "Multi-step Velo-validated form with structured vehicle selection"
+    },
+    {
+      "component": "Tune matching",
+      "implementation": "Staff member checks vehicle spec against spreadsheet manually",
+      "limitation": "Error-prone at volume; 4–6 hours/week at 80 orders",
+      "replacedBy": "Server-side Velo function querying CMS vehicle database"
+    },
+    {
+      "component": "File delivery",
+      "implementation": "Email with Google Drive link (single shared folder, no permissions)",
+      "limitation": "Links shared with any customer worked for all — no access control",
+      "replacedBy": "Time-limited, member-scoped Wix Media URLs generated server-side"
+    },
+    {
+      "component": "Revision tracking",
+      "implementation": "Email thread, no structured status",
+      "limitation": "Staff spent 2+ hours/week managing revision emails",
+      "replacedBy": "CMS Revisions collection with status field and Triggered Emails"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "platform-depth",
+    "order": 1,
+    "title": "Platform depth over platform breadth",
+    "body": "Knowing one platform well enough to reach its edges is worth more than knowing five platforms at the surface. Every year I stayed on Wix compounded into capability the generalists don't have access to."
+  },
+  {
+    "id": "content-structure-first",
+    "order": 2,
+    "title": "Structure the content before touching the canvas",
+    "body": "The CMS architecture is the project. Design and layout are downstream of it. A poorly modelled collection will break a site that looks perfect on day one and becomes unmanageable by month three."
+  },
+  {
+    "id": "velo-as-last-resort",
+    "order": 3,
+    "title": "Use Velo where Velo belongs",
+    "body": "Velo is the right tool for business logic, data transformation, and integrations it can't be replaced with. It is the wrong tool for layout problems dressed up as logic. The first question is always: can the native platform do this cleanly?"
+  },
+  {
+    "id": "no-invisible-complexity",
+    "order": 4,
+    "title": "Complexity the client can't maintain is a liability",
+    "body": "Every custom Velo function I write is something the client now depends on me to update. That responsibility shapes every architecture decision. The simplest solution that fully solves the problem is always the right one."
+  },
+  {
+    "id": "performance-is-product",
+    "order": 5,
+    "title": "Performance is part of the product",
+    "body": "A slow Wix site is an engineering failure, not a platform limitation. Collection load time, dynamic page render, image pipeline — these are all controllable. The client hired you for a working product, not a beautiful prototype."
+  },
+  {
+    "id": "real-content-before-launch",
+    "order": 6,
+    "title": "Never design with placeholder content",
+    "body": "Lorem ipsum is a lie you design around. Real headlines are longer than you expected. Real product names break the grid. Real edge cases only show up when the actual data is in the system."
+  },
+  {
+    "id": "documentation-is-delivery",
+    "order": 7,
+    "title": "Documentation is part of the delivery",
+    "body": "Handing over a finished Wix site without documenting the CMS structure, the Velo logic, and the maintenance rules is handing over a building without blueprints. Documentation is not optional."
+  },
+  {
+    "id": "the-platform-is-the-partner",
+    "order": 8,
+    "title": "Work with the platform's grain, not against it",
+    "body": "Wix has an opinionated way of doing most things. Fighting it is expensive. Understanding why the opinion exists usually reveals a simpler path. The developers who get the best results on Wix are the ones who stopped resenting the constraints and started designing inside them."
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. Trade supplier dual-price CMS structure — Stores product linked to TradePricing collection via SKU.",
+  "description": "Dual-price architecture: Wix Stores holds retail prices; TradePricing CMS collection holds per-account override prices. On trade member page load, Velo joins these server-side.",
+  "collections": [
+    {
+      "name": "TradePricing",
+      "description": "Per-account price overrides. One record per SKU per trade account.",
+      "fields": [
+        { "name": "sku",            "type": "Text",      "required": true, "note": "Matches Wix Stores product SKU exactly" },
+        { "name": "tradeAccountId", "type": "Text",      "required": true, "note": "Wix Members member ID of the trade account" },
+        { "name": "priceOverride",  "type": "Number",    "required": true, "note": "Trade price in GBP — replaces displayed retail price" },
+        { "name": "discountTier",   "type": "Text",      "required": true, "allowedValues": ["tier-a", "tier-b", "tier-c", "custom"] },
+        { "name": "activeFrom",     "type": "Date",      "required": true },
+        { "name": "activeTo",       "type": "Date",      "required": false, "note": "null = no expiry" }
+      ]
+    },
+    {
+      "name": "TradeAccounts",
+      "description": "Approved trade account records",
+      "fields": [
+        { "name": "memberId",        "type": "Text",     "required": true },
+        { "name": "businessName",    "type": "Text",     "required": true },
+        { "name": "vatNumber",       "type": "Text",     "required": false },
+        { "name": "defaultTier",     "type": "Text",     "required": true, "allowedValues": ["tier-a", "tier-b", "tier-c"] },
+        { "name": "applicationStatus","type": "Text",    "required": true, "allowedValues": ["pending", "approved", "suspended"] },
+        { "name": "approvedAt",      "type": "Date",     "required": false }
+      ]
+    }
+  ],
+  "relations": [
+    { "from": "TradePricing.tradeAccountId", "to": "TradeAccounts.memberId", "type": "logicalJoin", "note": "Not a Wix reference field — joined in Velo backend by matching text fields" }
+  ],
+  "queryPattern": "On trade member page load: query TradePricing where tradeAccountId == currentMemberId AND sku IN [visibleProductSkus]. Map results onto displayed prices client-side. Checkout price unchanged — trade orders go through separate quote flow."
+}

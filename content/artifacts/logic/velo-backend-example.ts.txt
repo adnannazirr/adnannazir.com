@@ -1,0 +1,25 @@
+// V1 PLACEHOLDER — lib/backend/memberContent.web.js (Velo backend module)
+// Annotation: Server-side role validation before CMS query — pattern for all
+//             member-gated content. Frontend receives only authorised records.
+
+import wixData from 'wix-data';
+import { currentMember } from 'wix-members-backend';
+
+export async function getMemberContent(categoryId) {
+  const member = await currentMember.getMember({ fieldsets: ['FULL'] });
+  const memberPlan = member?.contactDetails?.customFields?.memberPlan ?? 'public';
+
+  const allowedLevels = memberPlan === 'full-member'
+    ? ['public', 'associate', 'full-member']
+    : memberPlan === 'associate'
+    ? ['public', 'associate']
+    : ['public'];
+
+  const results = await wixData.query('MemberContent')
+    .eq('category', categoryId)
+    .hasSome('accessLevel', allowedLevels)
+    .ascending('publishedAt')
+    .find();
+
+  return results.items;
+}

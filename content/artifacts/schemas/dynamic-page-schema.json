@@ -1,0 +1,21 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. First dynamic page architecture — one template, collection-driven URLs.",
+  "collection": "Products",
+  "description": "Dynamic page schema enabling one page template to serve hundreds of product pages via collection slug routing.",
+  "fields": [
+    { "name": "title",       "type": "Text",     "required": true  },
+    { "name": "slug",        "type": "Text",     "required": true,  "note": "Drives the dynamic page URL" },
+    { "name": "description", "type": "RichText", "required": true  },
+    { "name": "category",    "type": "Reference","required": true,  "ref": "Categories" },
+    { "name": "price",       "type": "Number",   "required": true  },
+    { "name": "sku",         "type": "Text",     "required": true  },
+    { "name": "images",      "type": "Gallery",  "required": false },
+    { "name": "inStock",     "type": "Boolean",  "required": true  },
+    { "name": "publishedAt", "type": "Date",     "required": true  }
+  ],
+  "relations": [
+    { "from": "Products.category", "to": "Categories", "type": "ManyToOne" }
+  ],
+  "routingNote": "Wix dynamic page router reads slug field to generate /product/{slug} URLs. Query pattern: getItem() by slug on page load."
+}

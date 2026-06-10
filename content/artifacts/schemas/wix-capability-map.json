@@ -1,0 +1,19 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. Platform capability matrix: feature vs Wix version vs competitor.",
+  "collection": "WixCapabilityMap",
+  "description": "Factual capability comparison across Wix versions and competitors. Used to correct misconceptions about the platform.",
+  "capabilityCategories": ["seo", "performance", "cms", "ecommerce", "membership", "code", "design", "hosting"],
+  "entries": [
+    { "feature": "Server-side rendering",        "wix2018": false, "wix2024": true,  "wordpress": true,  "webflow": true,  "squarespace": true  },
+    { "feature": "JavaScript development layer", "wix2018": true,  "wix2024": true,  "wordpress": true,  "webflow": false, "squarespace": false },
+    { "feature": "Backend HTTP functions",       "wix2018": false, "wix2024": true,  "wordpress": true,  "webflow": false, "squarespace": false },
+    { "feature": "Native membership system",     "wix2018": true,  "wix2024": true,  "wordpress": false, "webflow": false, "squarespace": false },
+    { "feature": "Native booking system",        "wix2018": true,  "wix2024": true,  "wordpress": false, "webflow": false, "squarespace": true  },
+    { "feature": "Native e-commerce",            "wix2018": true,  "wix2024": true,  "wordpress": false, "webflow": true,  "squarespace": true  },
+    { "feature": "CSS Grid layout",              "wix2018": false, "wix2024": true,  "wordpress": true,  "webflow": true,  "squarespace": false },
+    { "feature": "CMS relational data",          "wix2018": false, "wix2024": true,  "wordpress": true,  "webflow": true,  "squarespace": false },
+    { "feature": "Sitemap management",           "wix2018": true,  "wix2024": true,  "wordpress": true,  "webflow": true,  "squarespace": true  },
+    { "feature": "Structured data support",      "wix2018": false, "wix2024": true,  "wordpress": true,  "webflow": false, "squarespace": false }
+  ]
+}

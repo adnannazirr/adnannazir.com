@@ -1,0 +1,21 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. Editor X → Wix Studio migration matrix, 2022.",
+  "collection": "EditorXMigrationMap",
+  "description": "Feature-to-feature mapping of Editor X capabilities to their Wix Studio equivalents, used to plan client site migrations.",
+  "fields": [
+    { "name": "editorXFeature",      "type": "Text",    "required": true, "note": "The Editor X feature or pattern being replaced" },
+    { "name": "studioEquivalent",    "type": "Text",    "required": true, "note": "The Wix Studio equivalent or recommended approach" },
+    { "name": "migrationComplexity", "type": "Text",    "required": true, "allowedValues": ["direct", "rework", "rebuild"], "note": "direct = 1:1 port; rework = logic changes needed; rebuild = no equivalent, start fresh" },
+    { "name": "affectedProjects",    "type": "Number",  "required": true, "note": "Count of active client projects affected" },
+    { "name": "migrationNotes",      "type": "TextArea","required": false }
+  ],
+  "relations": [],
+  "migrationSummary": {
+    "totalProjectsMigrated": 12,
+    "directMigrations": 7,
+    "reworkMigrations": 4,
+    "rebuilds": 1,
+    "launchDelaysFromMigration": 0
+  }
+}

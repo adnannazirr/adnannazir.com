@@ -1,0 +1,22 @@
+{
+  "_v1_placeholder": true,
+  "_note": "V1 placeholder. Current Wix Studio project framework — the CMS-first methodology.",
+  "collection": "ProjectFramework",
+  "description": "The current project intake and architecture methodology: content audit first, CMS schema before canvas, explicit Velo scope.",
+  "fields": [
+    { "name": "phase",             "type": "Text",     "required": true, "allowedValues": ["intake", "architecture", "build", "qa", "handoff"] },
+    { "name": "deliverable",       "type": "Text",     "required": true },
+    { "name": "ownerRole",         "type": "Text",     "required": true, "allowedValues": ["developer", "client", "both"] },
+    { "name": "blockedByContent",  "type": "Boolean",  "required": true, "note": "true = this phase cannot start until client content is delivered" },
+    { "name": "veloScope",         "type": "Boolean",  "required": true, "note": "true = Velo code is required for this deliverable" },
+    { "name": "documentationRequired", "type": "Boolean", "required": true }
+  ],
+  "relations": [],
+  "frameworkPrinciples": [
+    "Content audit before any design decisions",
+    "CMS schema designed before canvas is opened",
+    "Velo scope agreed in writing before build starts",
+    "Real content in CMS before first design review",
+    "Documentation delivered before handoff"
+  ]
+}
