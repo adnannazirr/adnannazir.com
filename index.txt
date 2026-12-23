@@ -1,0 +1,38 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/2hmgl8zexm9gu.js"
+3:"/_next/static/chunks/0qal8se25kfh6.js"
+4:"/_next/static/chunks/3ns7_ut0gecc-.js"
+5:I[26874,["$2","$3","$4"],"Shell"]
+6:I[22637,["$2","$3","$4"],"Header"]
+7:I[39756,["$2","$3","$4"],"default"]
+8:I[37457,["$2","$3","$4"],"default"]
+9:I[26874,["$2","$3","$4"],"TLink"]
+a:I[99172,["$2","$3","$4"],"Footer"]
+b:I[24802,["$2","$3","$4"],"Chrome"]
+d:"/_next/static/chunks/3un_ag59l8iqa.js"
+e:"/_next/static/chunks/3ivimnwsh6xdv.js"
+f:I[43792,["$2","$3","$4","$d","$e"],"Loader"]
+10:I[88838,["$2","$3","$4","$d","$e"],"Hero"]
+11:I[53719,["$2","$3","$4","$d","$e"],"Intro"]
+12:I[8931,["$2","$3","$4","$d","$e"],"SelectedWork"]
+13:I[62903,["$2","$3","$4","$d","$e"],"Services"]
+14:I[9347,["$2","$3","$4","$d","$e"],"Journey"]
+15:I[40276,["$2","$3","$4","$d","$e"],"Lab"]
+16:I[54903,["$2","$3","$4","$d","$e"],"Philosophy"]
+17:I[30618,["$2","$3","$4","$d","$e"],"Contact"]
+18:I[97367,["$2","$3","$4"],"OutletBoundary"]
+19:"$Sreact.suspense"
+1b:"ViewportBoundary"
+1c:I[97367,["$2","$3","$4"],"$1b"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2","$3","$4"],"$1e"]
+21:I[68027,["$2","$3","$4"],"default",1]
+:HL["/_next/static/chunks/1yasxj105v4f3.css","style"]
+:HL["/_next/static/media/archivo-s.p.1h4hl0m83hjjz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/geist-s.p.20f3xrkj613ah.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[[["$","$Lf",null,{}],["$","$L10",null,{}],["$","$L11",null,{}],["$","$L12",null,{}],["$","$L13",null,{}],["$","$L14",null,{}],["$","$L15",null,{}],["$","$L16",null,{}],["$","$L17",null,{}]],[["$","script","script-0",{"src":"/_next/static/chunks/3un_ag59l8iqa.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3ivimnwsh6xdv.js","async":true,"nonce":"$undefined"}]],["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1yasxj105v4f3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/2hmgl8zexm9gu.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0qal8se25kfh6.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/3ns7_ut0gecc-.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"cYM3Kq_variable EMXuQW_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(h){h.classList.add('js');try{if(sessionStorage.getItem('seen')||location.hash)h.classList.add('seen')}catch(e){}})(document.documentElement)"}}]}],["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L5",null,{"children":[["$","$L6",null,{}],["$","div",null,{"id":"page","children":[["$","main",null,{"id":"main","tabIndex":-1,"className":"outline-none","children":["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"page wrap pb-[8vw]","children":[["$","h1",null,{"className":"d ph","style":{"--w":125,"--r":2.6},"children":["404",["$","span",null,{"className":"sr-only","children":": page not found"}]]}],["$","div",null,{"className":"flex flex-wrap justify-between items-end gap-8 mt-[4vw]","children":[["$","p",null,{"className":"lead","children":"This wire doesn’t connect to anything."}],["$","$L9",null,{"href":"/","label":"Home","className":"btn","children":"Go home"}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$La",null,{}]]}],["$","$Lb",null,{}]]}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Adnan Nazir\",\"url\":\"https://adnannazir.com\",\"email\":\"mailto:hello@adnannazir.com\",\"sameAs\":[\"https://linkedin.com/in/adnannazirr\",\"https://github.com/adnannazir\"],\"knowsAbout\":[\"Artificial intelligence\",\"Software engineering\",\"Web development\",\"Business automation\",\"Ecommerce\"]}"}}],"$undefined","$undefined"]}]]}]]}],"p":false,"v":null},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":"$L1d"}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":"$L20"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$21",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1yasxj105v4f3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"yiBUh8LsSd1o69TBUJT-K"}
+1d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#090a0d"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+22:I[27201,["$2","$3","$4"],"IconMark"]
+1a:null
+20:[["$","title","0",{"children":"Adnan Nazir | AI, software and digital systems"}],["$","meta","1",{"name":"description","content":"Adnan Nazir turns complex ideas into intelligent digital systems: AI engineering, software products, automation and digital experiences."}],["$","link","2",{"rel":"author","href":"https://adnannazir.com"}],["$","meta","3",{"name":"author","content":"Adnan Nazir"}],["$","link","4",{"rel":"canonical","href":"https://adnannazir.com/"}],["$","meta","5",{"property":"og:title","content":"Adnan Nazir | AI, software and digital systems"}],["$","meta","6",{"property":"og:description","content":"Adnan Nazir turns complex ideas into intelligent digital systems: AI engineering, software products, automation and digital experiences."}],["$","meta","7",{"property":"og:site_name","content":"Adnan Nazir"}],["$","meta","8",{"property":"og:locale","content":"en_US"}],["$","meta","9",{"property":"og:image","content":"https://adnannazir.com/og.png"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"Adnan Nazir. I turn complex ideas into intelligent digital systems."}],["$","meta","13",{"property":"og:type","content":"website"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"Adnan Nazir | AI, software and digital systems"}],["$","meta","16",{"name":"twitter:description","content":"Adnan Nazir turns complex ideas into intelligent digital systems: AI engineering, software products, automation and digital experiences."}],["$","meta","17",{"name":"twitter:image","content":"https://adnannazir.com/og.png"}],["$","link","18",{"rel":"icon","href":"/icon.svg?icon.1dl9w18n3paxe.svg","sizes":"any","type":"image/svg+xml"}],["$","link","19",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.1cf45jltb25kn.png","sizes":"180x180","type":"image/png"}],["$","$L22","20",{}]]
