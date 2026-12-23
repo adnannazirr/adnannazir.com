@@ -18,7 +18,7 @@ const wall: [string, number][] = [
   ["voyogo", 6], ["scalien-crm", 6],
   ["truefamily", 7], ["car-software-solutions", 5],
   ["credit-zone", 5], ["hires-finder", 7],
-  ["speclock", 12],
+  ["image-xray", 4], ["sheet-doctor", 4], ["task-cost", 4],
 ];
 
 export function SelectedWork() {
@@ -57,7 +57,7 @@ export function SelectedWork() {
       </div>
 
       <div className="wrap pb-[7vw] max-sm:pb-20 flex flex-wrap items-end justify-between gap-8">
-        <Reveal as="p" className="lead max-w-[24em]">Every project here is labelled for what it is: live, private, in development, a prototype or a concept.</Reveal>
+        <Reveal as="p" className="lead max-w-[24em]">Every project here is labelled for what it is: live, private, in development, a prototype or a concept. The last three are free to use.</Reveal>
         <Magnetic><TLink href="/work/" label="Work" className="btn">All projects</TLink></Magnetic>
       </div>
     </section>

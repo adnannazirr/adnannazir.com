@@ -17,10 +17,10 @@ export const articles: Article[] = [
     slug: "put-the-rules-in-the-database",
     title: "Put the rules in the database",
     date: "2026-12-23",
-    summary: "Hiding a button is not security. Why SpecLock treats the interface as a courtesy and the database as the boundary.",
+    summary: "Hiding a button is not security. Why I treat the interface as a courtesy and the database as the boundary.",
     body: [
       { p: ["Most permission bugs have the same cause. The interface hides something, everyone sees that it's hidden, and nobody checks whether the server would still hand it over."] },
-      { h: "Two layers with two jobs", p: ["In SpecLock, the interface has a permission table. It decides which buttons appear, so a freelancer isn't shown actions they can't take. That's a courtesy.", "The boundary is Postgres row-level security. Every tenant table carries an organisation ID, and the policies decide which rows exist for you. A request that skips the interface meets the same rules."] },
+      { h: "Two layers with two jobs", p: ["I give the interface a permission table. It decides which buttons appear, so a freelancer isn't shown actions they can't take. That's a courtesy.", "The boundary is Postgres row-level security. Every tenant table carries an organisation ID, and the policies decide which rows exist for you. A request that skips the interface meets the same rules."] },
       { h: "History you can't edit", p: ["The audit log is written by the database itself, and a trigger rejects any attempt to update or delete an entry. An audit trail that an administrator can tidy up is only a diary."] },
       { h: "The cost", p: ["Policies are harder to read than an if statement, and they need their own tests. I think it's worth it. Interfaces get rewritten, and the data outlives all of them."] },
     ],

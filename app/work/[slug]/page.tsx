@@ -3,11 +3,16 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { Clip, Reveal } from "@/components/animations/Reveal";
 import { DealerDiagram, IntakeDiagram } from "@/components/projects/Diagrams";
+import { ImageXray } from "@/components/tools/ImageXray";
+import { SheetDoctor } from "@/components/tools/SheetDoctor";
+import { TaskCost } from "@/components/tools/TaskCost";
 import { TLink } from "@/components/transitions/Shell";
 import { Frame, FrameSet } from "@/components/projects/Frame";
 import { dims } from "@/components/ui/Pic";
 import { getProject, projects } from "@/data/projects";
 import { site } from "@/data/site";
+
+const TOOLS: Record<string, React.ComponentType> = { "image-xray": ImageXray, "sheet-doctor": SheetDoctor, "task-cost": TaskCost };
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -25,6 +30,7 @@ export default async function Case({ params }: Props) {
   const p = getProject((await params).slug);
   if (!p) notFound();
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
+  const Tool = TOOLS[p.slug];
   const phones = p.shots.length > 0 && p.shots.every((s) => dims(s.img)[1] > dims(s.img)[0]);
   // Multi-line titles are capped so the summary still shows in the first view.
   const r = p.lines.length > 1 ? Math.max(p.r, p.lines.length * 2.05) : p.r;
@@ -46,7 +52,8 @@ export default async function Case({ params }: Props) {
           </dl>
         </div>
       </div>
-      {p.cover.length > 0 && <Clip className="cover" from="centre"><div className="bed" style={{ "--tone": p.tone } as CSSProperties}><FrameSet shots={p.cover} eager sizes="(max-width: 699px) 92vw, 72vw" /></div></Clip>}
+      {Tool && <section className="bed" aria-label={`Use ${p.name}`} style={{ "--tone": p.tone } as CSSProperties}><Tool /></section>}
+      {!Tool && p.cover.length > 0 && <Clip className="cover" from="centre"><div className="bed" style={{ "--tone": p.tone } as CSSProperties}><FrameSet shots={p.cover} eager sizes="(max-width: 699px) 92vw, 72vw" /></div></Clip>}
       {p.visual === "dealer" && <div className="bg-paper text-ink px-[6vw] py-[7vw]"><DealerDiagram /></div>}
       {p.visual === "intake" && <div className="bg-ink-2 px-[var(--g)] py-[8vw]"><IntakeDiagram /></div>}
       {p.blocks.map((b, i) => (

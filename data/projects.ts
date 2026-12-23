@@ -1,4 +1,4 @@
-export type Status = "Live product" | "Live website" | "Private system" | "Working build" | "In development" | "Prototype" | "Concept";
+export type Status = "Live product" | "Live website" | "Private system" | "Working build" | "Working tool" | "In development" | "Prototype" | "Concept";
 /** Every picture is shown whole: its real size is read from data/images.json, never set by hand. */
 export type Shot = { img: string; alt: string; caption?: string };
 export type Block = { title: string; body: string[] };
@@ -20,7 +20,7 @@ export type Project = {
   link?: { href: string; label: string };
   /** Backdrop behind the device frames, taken from the project's own brand. */
   tone: string;
-  visual: "screens" | "dealer" | "intake";
+  visual: "screens" | "dealer" | "intake" | "tool";
   /** Shown together, side by side, in the project's tile and at the top of its case study. */
   cover: Shot[];
   shots: Shot[];
@@ -314,48 +314,79 @@ export const projects: Project[] = [
     note: "Screens show the real application running on a test set of 27 images.",
   },
   {
-    slug: "speclock",
-    name: "SpecLock",
-    lines: ["SPECLOCK"],
-    wdth: 125,
-    r: 6.9,
-    r62: 3.57,
+    slug: "image-xray",
+    name: "Image X-ray",
+    lines: ["IMAGE X-RAY"],
+    wdth: 100,
+    r: 7,
+    r62: 4.6,
     tone: "#4a36ff",
-    status: "In development",
-    kind: "Custom software",
+    status: "Working tool",
+    kind: "Image checker",
     year: "2026",
-    stack: ["React", "TypeScript", "Supabase", "Postgres RLS", "Vite"],
-    line: "Requested. Delivered. Verified.",
+    stack: ["TypeScript", "Fourier analysis", "Canvas"],
+    line: "Finds out if a big image is really a small one, stretched.",
     summary:
-      "Acceptance software for work delivered by employees, freelancers, agencies and AI agents. The aim is one agreed specification that every delivery is checked against. Phase one, the project workspace, is built.",
-    visual: "screens",
-    cover: [{ img: "spec-projects", alt: "SpecLock project list with status, assignee and due date for each project" }],
-    shots: [
-      { img: "spec-project", alt: "SpecLock project page with brief, progress steps, people and activity", caption: "One brief, four steps, and a record of who did what. An AI agent can be the assignee." },
-      { img: "spec-new", alt: "Short new project form", caption: "Creating a project takes one short form." },
-    ],
+      "A supplier sends a photo and says it's 3000 pixels wide. Drop it here to see how much of that is real detail. The image is read in your browser and never uploaded.",
+    visual: "tool",
+    cover: [{ img: "tool-xray", alt: "Image X-ray showing the claimed size of an image beside its estimated real detail" }],
+    shots: [],
     blocks: [
-      {
-        title: "The problem",
-        body: [
-          "\"Is it done?\" has no good answer when nobody agreed what done means. That was already true of people. It matters more now that agents deliver work too, faster than anyone can review it.",
-        ],
-      },
-      {
-        title: "The system",
-        body: [
-          "The locked specification is the source of truth, and everything else will refer to a version of it. Phase one covers sign-in, organisations, projects, roles and a history that can only be added to.",
-          "Security lives in the database. The interface shapes what each role sees, but Postgres row-level security is the boundary that enforces it.",
-        ],
-      },
-      {
-        title: "Where it stands",
-        body: [
-          "Specifications, submissions and automated checks belong to later phases and aren't built yet. The interface says so, instead of showing estimated numbers.",
-        ],
-      },
+      { title: "Why it exists", body: ["File size and pixel count are easy to fake, usually by accident. Someone enlarges a small picture to meet a website's minimum, and it looks soft in print, on a banner or in a product zoom."] },
+      { title: "How it works", body: ["Every photo can be split into coarse and fine detail. Real detail fades slowly as it gets finer. An enlarged photo stops early, because enlarging can't invent what was never there.", "The tool measures that fall in the busiest parts of the picture and compares it with photos that were enlarged by known amounts."] },
+      { title: "What it can't do", body: ["It gives an estimate. A photo that was out of focus reads the same as one that was enlarged, and AI upscalers that paint in new detail can fool it. Very plain images may not have enough detail to judge."] },
     ],
-    note: "Screens show the working phase-one build in demo mode with sample data.",
+    note: "This is a working tool by Adnan Nazir. Nothing you open in it leaves your device.",
+  },
+  {
+    slug: "sheet-doctor",
+    name: "Sheet Doctor",
+    lines: ["SHEET DOCTOR"],
+    wdth: 100,
+    r: 8.1,
+    r62: 5.3,
+    tone: "#0b6b4f",
+    status: "Working tool",
+    kind: "Spreadsheet cleaner",
+    year: "2026",
+    stack: ["TypeScript", "CSV"],
+    line: "Cleans a messy customer list before it causes trouble.",
+    summary:
+      "Drop in a CSV export and get back a clean one. It finds duplicate rows, stray spaces, broken emails and the same city spelled three ways, fixes what is safe, and lists what needs a person.",
+    visual: "tool",
+    cover: [{ img: "tool-sheet", alt: "Sheet Doctor listing problems in a customer list, with fixed cells highlighted" }],
+    shots: [],
+    blocks: [
+      { title: "Why it exists", body: ["Every import starts with somebody's spreadsheet. A CRM, a shop or a mailing tool will accept a bad list without complaint, and then send two emails to the same customer."] },
+      { title: "How it works", body: ["Four fixes are safe enough to automate: extra spaces, capital letters in emails, mixed spelling of the same word and rows that are exact copies. Each one can be switched off, and every changed cell is marked.", "Anything that needs judgement is only reported: impossible emails, missing values and mixed date styles. 03/02 could be February or March, and guessing would be worse than asking."] },
+      { title: "Your data", body: ["Customer lists are private, so the file is read by your own browser. There is no upload, no account and no copy kept."] },
+    ],
+    note: "This is a working tool by Adnan Nazir. The sample list is made up.",
+  },
+  {
+    slug: "task-cost",
+    name: "Task Cost",
+    lines: ["TASK COST"],
+    wdth: 125,
+    r: 7.9,
+    r62: 4.1,
+    tone: "#1b1d25",
+    status: "Working tool",
+    kind: "Automation calculator",
+    year: "2026",
+    stack: ["TypeScript"],
+    line: "What does that little weekly job cost in a year?",
+    summary:
+      "Twenty minutes a day doesn't sound like much. Enter who does it, how often and what an hour costs, and see the year it adds up to. Then see whether automating it would pay, because sometimes it doesn't.",
+    visual: "tool",
+    cover: [{ img: "tool-cost", alt: "Task Cost showing working days used by a task as filled squares in a year" }],
+    shots: [],
+    blocks: [
+      { title: "Why it exists", body: ["Most automation projects begin with a feeling that something takes too long. A number makes the conversation shorter, for the client and for me."] },
+      { title: "How it works", body: ["The sum is simple and open: people, minutes and times per week, over 46 working weeks. Each square is one eight-hour day.", "The saving assumes only part of the job can be automated, because a person still handles the odd cases. You choose the share."] },
+      { title: "The honest part", body: ["If the build costs more than the first year saves, the tool says so. A small job done twice a month is often best left alone."] },
+    ],
+    note: "This is a working tool by Adnan Nazir. Results are estimates based on the numbers you enter.",
   },
   {
     slug: "vehicle-dealer-portal",

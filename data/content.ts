@@ -13,7 +13,7 @@ export const log = [
   { month: "DEC", name: "HiRes Finder Pro", what: "Local vision tooling for catalogues" },
   { month: "DEC", name: "Scale", what: "Property discovery interface" },
   { month: "DEC", name: "Mandate", what: "HunarTest 3.0, test preparation in Urdu and English" },
-  { month: "DEC", name: "SpecLock", what: "Acceptance software, phase one" },
+  { month: "DEC", name: "Three open tools", what: "Image X-ray, Sheet Doctor and Task Cost" },
 ] as const;
 
 export const services = [
@@ -45,6 +45,6 @@ export const services = [
 
 export const lab: { name: string; state: string; what: string; img?: string; glyph: string }[] = [
   { name: "Scale", state: "Interface prototype", what: "Property discovery for Lahore: plain-language search, map exploration and loan affordability. All listings are sample data.", img: "scale-map", glyph: "S" },
-  { name: "Spectral sharpness", state: "Technique", what: "Reading an image's frequency spectrum to tell real resolution from enlargement. Now part of HiRes Finder Pro.", img: "hires-inspect", glyph: "~" },
+  { name: "Spectral sharpness", state: "Technique", what: "Reading an image's frequency spectrum to tell real resolution from enlargement. Now part of HiRes Finder Pro and Image X-ray.", img: "hires-inspect", glyph: "~" },
   { name: "Budget first", state: "Experiment", what: "What if a property search began with what you can afford, not what you want? A guided flow from cash and income to matching homes.", img: "scale-loan", glyph: "%" },
 ];

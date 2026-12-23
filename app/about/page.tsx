@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Reveal } from "@/components/animations/Reveal";
+import { Portrait } from "@/components/ui/Portrait";
 import { TLink } from "@/components/transitions/Shell";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { chapters } from "@/data/content";
@@ -21,6 +22,7 @@ export default function About() {
       <div className="wrap">
         <Reveal as="h1" mode="stretch" className="d ph nw" style={{ "--w": 125, "--r": 4.53 } as CSSProperties}>About</Reveal>
         <div className="story pb-[12vw]">
+          <Portrait className="me" />
           <Reveal as="p" mode="scrub" className="a">I&rsquo;m Adnan Nazir. I take ideas that are still tangled and turn them into systems people can use: software, automation, AI products, and the interfaces in front of them.</Reveal>
           <Reveal as="p" className="b">My first work was websites, then online stores. Both teach the same lesson quickly: what matters is what happens after launch, when somebody has to run the thing.</Reveal>
           <Reveal as="p" className="c">That led me to portals, CRMs and internal tools, then to the automation between them. AI is the newest layer, and I treat it like the others, as engineering with rules, tests and a person at the end.</Reveal>
