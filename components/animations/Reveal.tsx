@@ -51,10 +51,8 @@ export function Clip({ children, className, from = "bottom", style }: { children
   useMotion(() => {
     const hid = { bottom: "inset(100% 0% 0% 0%)", left: "inset(0% 100% 0% 0%)", right: "inset(0% 0% 0% 100%)", centre: "inset(48% 0% 48% 0%)" }[from];
     const el = ref.current!;
-    const img = el.querySelector("img");
     const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 82%" } });
     tl.fromTo(el.firstElementChild, { clipPath: hid }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "snap", clearProps: "clipPath" });
-    if (img) tl.from(img, { scale: 1.22, duration: 1.7, clearProps: "transform" }, 0);
   }, ref, [from]);
   return <div ref={ref} className={className} style={style}>{children}</div>;
 }

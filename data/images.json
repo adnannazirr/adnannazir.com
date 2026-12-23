@@ -1,0 +1,170 @@
+{
+  "car-upload": [
+    1440,
+    900
+  ],
+  "car-vehicle": [
+    1440,
+    900
+  ],
+  "credit-signin": [
+    1440,
+    900
+  ],
+  "crm-dashboard": [
+    1440,
+    900
+  ],
+  "crm-invoices": [
+    1440,
+    900
+  ],
+  "crm-leads": [
+    1440,
+    900
+  ],
+  "crm-mobile": [
+    780,
+    1688
+  ],
+  "crm-payslip": [
+    1440,
+    900
+  ],
+  "crm-portal": [
+    1440,
+    620
+  ],
+  "crm-transcript": [
+    1440,
+    900
+  ],
+  "hires-inspect": [
+    1440,
+    900
+  ],
+  "hires-library": [
+    1440,
+    900
+  ],
+  "mandate-cand": [
+    1440,
+    900
+  ],
+  "mandate-certificate": [
+    1440,
+    1018
+  ],
+  "mandate-dash": [
+    1440,
+    900
+  ],
+  "mandate-en": [
+    780,
+    1688
+  ],
+  "mandate-exam": [
+    1440,
+    900
+  ],
+  "mandate-links": [
+    1440,
+    900
+  ],
+  "mandate-results": [
+    1440,
+    900
+  ],
+  "mandate-skills": [
+    1440,
+    900
+  ],
+  "mandate-ur": [
+    780,
+    1688
+  ],
+  "scale-home": [
+    1440,
+    900
+  ],
+  "scale-loan": [
+    1440,
+    900
+  ],
+  "scale-map": [
+    1440,
+    900
+  ],
+  "scale-search": [
+    1440,
+    900
+  ],
+  "spec-new": [
+    1440,
+    900
+  ],
+  "spec-project": [
+    1440,
+    900
+  ],
+  "spec-projects": [
+    1440,
+    900
+  ],
+  "temper-booking": [
+    1440,
+    900
+  ],
+  "temper-formats": [
+    1440,
+    900
+  ],
+  "temper-hero": [
+    1440,
+    900
+  ],
+  "temper-pricing": [
+    1440,
+    900
+  ],
+  "tf-children": [
+    1440,
+    900
+  ],
+  "tf-goals": [
+    1440,
+    900
+  ],
+  "tf-home": [
+    1440,
+    900
+  ],
+  "tf-shared": [
+    1440,
+    900
+  ],
+  "voyo-home": [
+    780,
+    1742
+  ],
+  "voyo-journey": [
+    780,
+    1742
+  ],
+  "voyo-results": [
+    780,
+    1742
+  ],
+  "voyo-track": [
+    780,
+    1742
+  ],
+  "voyo-trust": [
+    780,
+    1742
+  ],
+  "voyo-welcome": [
+    780,
+    1742
+  ]
+}

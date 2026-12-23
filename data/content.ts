@@ -8,10 +8,11 @@ export const chapters = [
 ] as const;
 
 export const log = [
-  { month: "MAY", name: "VisaOS", what: "Visa-readiness app prototype" },
+  { month: "JUL", name: "Car Software Solutions", what: "Workshop request portal" },
   { month: "NOV", name: "Site platform", what: "Hosted website platform, planned contract-first" },
   { month: "DEC", name: "HiRes Finder Pro", what: "Local vision tooling for catalogues" },
   { month: "DEC", name: "Scale", what: "Property discovery interface" },
+  { month: "DEC", name: "Mandate", what: "HunarTest 3.0, test preparation in Urdu and English" },
   { month: "DEC", name: "SpecLock", what: "Acceptance software, phase one" },
 ] as const;
 
@@ -44,7 +45,6 @@ export const services = [
 
 export const lab: { name: string; state: string; what: string; img?: string; glyph: string }[] = [
   { name: "Scale", state: "Interface prototype", what: "Property discovery for Lahore: plain-language search, map exploration and loan affordability. All listings are sample data.", img: "scale-map", glyph: "S" },
-  { name: "VisaOS", state: "App prototype", what: "A mobile app that scores visa readiness, suggests countries and turns requirements into a document checklist.", glyph: "V" },
   { name: "Spectral sharpness", state: "Technique", what: "Reading an image's frequency spectrum to tell real resolution from enlargement. Now part of HiRes Finder Pro.", img: "hires-inspect", glyph: "~" },
   { name: "Budget first", state: "Experiment", what: "What if a property search began with what you can afford, not what you want? A guided flow from cash and income to matching homes.", img: "scale-loan", glyph: "%" },
 ];

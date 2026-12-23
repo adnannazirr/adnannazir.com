@@ -54,3 +54,7 @@ Content is static: faster, nothing to hack, and every change is reviewable in Gi
 ## Licences
 
 Archivo and Geist are under the SIL Open Font License (`app/fonts`). GSAP is free under its standard licence. Test photos visible in the HiRes Finder Pro screens are CC0.
+
+## Project pictures
+
+Each picture in `public/img` exists as `name-720` and `name-1440` (screens) or `name-390` and `name-780` (phones), in AVIF and WebP. Its real size is listed in `data/images.json`, and the page uses that size, so pictures are never cropped. Add a line there when you add a picture.
