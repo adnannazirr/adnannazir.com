@@ -3,7 +3,6 @@
 import { useRef, type CSSProperties } from "react";
 import { gsap } from "@/lib/gsap";
 import { useMotion } from "@/lib/animations";
-import { Portrait } from "@/components/ui/Portrait";
 import { Reveal } from "@/components/animations/Reveal";
 
 const v = (o: Record<string, number>) => o as CSSProperties;
@@ -36,7 +35,6 @@ export function Intro() {
         <span className="l yes fit" style={v({ "--w": 125, "--r": 8.71, "--rm": 4.47 })}>comes next.</span>
       </h2>
       <div className="story">
-        <Portrait className="me" />
         <Reveal as="p" mode="scrub" className="a">
           I started with websites and stores. Clients kept asking for the thing behind them: the portal, the workflow, the tool that didn&rsquo;t exist yet. So that became the work.
         </Reveal>
