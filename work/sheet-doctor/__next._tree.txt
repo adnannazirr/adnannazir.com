@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/27ey4_19x24wm.css","style"]
+:HL["/_next/static/chunks/056wn0cjygrw8.css","style"]
 :HL["/_next/static/media/archivo-s.p.1h4hl0m83hjjz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/geist-s.p.20f3xrkj613ah.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"sheet-doctor","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"work","h":262240,"c":"$Q2"}]]
-0:{"b":"OwXWSU4JTBQedP7GfOtDF","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"dx_YZ3SMlcYguuwgCgDCJ","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
