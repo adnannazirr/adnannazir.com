@@ -35,17 +35,11 @@ export function Hero() {
     const st = { trigger: ref.current, start: "top top", end: "bottom 20%", scrub: true } as const;
     gsap.to(".first", { xPercent: desktop ? -14 : -8, ease: "none", scrollTrigger: st });
     gsap.to(".last", { xPercent: desktop ? 20 : 12, ease: "none", scrollTrigger: st });
-    // The portrait stays behind a little longer than the words, which gives the scene depth.
-    gsap.to(".ghost-me img", { yPercent: 14, ease: "none", scrollTrigger: st });
     return () => { live = false; splits.forEach((x) => x.revert()); };
   }, ref);
 
   return (
     <section className="hero" ref={ref} aria-label="Introduction">
-      <div className="ghost-me" aria-hidden="true"><picture>
-        <source type="image/avif" srcSet="/img/hero-portrait.avif" />
-        <img src="/img/hero-portrait.webp" alt="" width={1376} height={768} />
-      </picture></div>
       <h1 className="contents">
         <span className="d fit first">ADNAN</span>
         <span className="sr-only"> Nazir</span>
