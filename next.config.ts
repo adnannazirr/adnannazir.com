@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
+/** Static export: the site runs on any Hostinger plan, no Node process needed. */
+const config: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
+  turbopack: { root: __dirname },
 };
 
-export default nextConfig;
+export default config;

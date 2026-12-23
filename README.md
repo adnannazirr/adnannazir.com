@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# adnannazir.com
 
-## Getting Started
+Personal site of Adnan Nazir. A static Next.js build with one PHP endpoint, made to run on any Hostinger plan.
 
-First, run the development server:
+## Stack
+
+Next.js 16 (static export), React 19, TypeScript, Tailwind CSS 4, GSAP 3 (ScrollTrigger, SplitText, Flip, CustomEase), Lenis. PHP 8.1+ and MySQL for the contact form only.
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000 (the contact form needs PHP, see below)
+npm run typecheck && npm run lint
+npm run build      # writes the finished site to /out
+npm run preview    # serves /out with PHP on http://127.0.0.1:4173
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To test the form locally, point it at a config file whose `origins` includes the preview address:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+CONTACT_CONFIG=/absolute/path/to/config.php npm run preview
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things are
 
-## Learn More
+| Path | What |
+|---|---|
+| `data/` | All content: projects, chapters, services, lab, articles, contact details |
+| `components/hero`, `sections`, `projects` | Page building blocks |
+| `components/animations/Reveal.tsx` | Reusable text and media entrances |
+| `components/transitions/Shell.tsx` | Lenis, page transitions, `TLink` |
+| `lib/gsap.ts`, `lib/animations.ts` | Plugin registration, easing, `useMotion` |
+| `app/globals.css` | Design tokens and all layout |
+| `public/api/contact.php` | Contact endpoint |
+| `database/schema.sql` | Database structure |
+| `docs/DEPLOY-HOSTINGER.md` | Deployment, step by step |
 
-To learn more about Next.js, take a look at the following resources:
+## Rules worth keeping
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Motion goes through `useMotion`.** It skips reduced-motion visitors, separates desktop from touch and cleans up on unmount. The markup is always the finished state.
+- **One scroll controller.** Lenis runs on GSAP's ticker inside `Shell`. Don't add another.
+- **Full-width headlines use measured ratios.** `.fit` divides the viewport by `--r`, the em width of that text at its `--w` font width. If you change a headline, measure it again: set it at 100px, weight 800, letter-spacing -0.03em, and divide its width by 100.
+- **Status labels are honest.** Every project has a `status`. Don't call a concept live.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Images
 
-## Deploy on Vercel
+Each image needs four files in `public/img`: `name-720.avif`, `name-1440.avif` and the same two in `.webp` (phone screens use 390 and 780). Use any converter, for example `npx sharp-cli`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Database or no database?
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Content is static: faster, nothing to hack, and every change is reviewable in Git. The cost is that a content change needs a rebuild and an upload. MySQL is used only to store contact messages. The other tables in `schema.sql` are ready if an admin area is added later.
+
+## Licences
+
+Archivo and Geist are under the SIL Open Font License (`app/fonts`). GSAP is free under its standard licence. Test photos visible in the HiRes Finder Pro screens are CC0.
